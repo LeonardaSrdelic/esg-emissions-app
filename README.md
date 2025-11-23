@@ -1,6 +1,4 @@
-# ESG automatizirani izvještaji - napredniji kostur
-
-Ovo je napredniji kostur projekta s razdvojenim backend i frontend dijelom.
+# ESG automatizirani izvještaji 
 
 Struktura (skraćeno):
 
@@ -17,4 +15,3 @@ Struktura (skraćeno):
 - .env.example          primjer konfiguracije
 - .gitignore            za Python, Node i editore
 
-Preporuka je da ovaj direktorij koristiš kao Git repozitorij i eventualno ga digneš na GitHub.
