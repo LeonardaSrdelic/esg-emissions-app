@@ -1,0 +1,260 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{lmodern}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[croatian,english]{babel}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{longtable}
+\usepackage{siunitx}
+\usepackage{hyperref}
+\usepackage{enumitem}
+
+\sisetup{
+  detect-all,
+  round-mode=places,
+  round-precision=2,
+  group-separator={\,},
+  group-minimum-digits=4
+}
+
+% Parametri koje puni Jinja
+\newcommand{\CompanyName}{<< company_name >>}
+\newcommand{\ReportYear}{<< year >>}
+\newcommand{\ReportDate}{<< report_date >>}
+\newcommand{\SectorName}{<< sector_name >>}
+\newcommand{\CountryName}{<< country_name >>}
+
+% Agregati
+\newcommand{\TotalEmissions}{<< total_emissions >>}
+\newcommand{\ScopeOneEmissions}{<< scope1 >>}
+\newcommand{\ScopeTwoEmissions}{<< scope2 >>}
+\newcommand{\ScopeThreeEmissions}{<< scope3 >>}
+
+\begin{document}
+
+% Naslovnica
+\begin{titlepage}
+  \centering
+
+  {\Large ESG izvještaj o emisijama stakleničkih plinova\par}
+  \vspace{1cm}
+  {\LARGE \CompanyName\par}
+  \vspace{0.5cm}
+  {\large Izvještajno razdoblje \ReportYear\par}
+
+  \vfill
+
+  {\large \CountryName\par}
+  {\large \ReportDate\par}
+
+\end{titlepage}
+
+\selectlanguage{croatian}
+
+\tableofcontents
+\newpage
+
+\section{Sažetak}
+
+Ovaj izvještaj pruža pregled razine emisija stakleničkih plinova za poduzeće \CompanyName{} u izvještajnoj godini \ReportYear{}. 
+Rezultati se temelje na podacima koje je dostavilo poduzeće te na faktorima emisije koji su usklađeni s relevantnim međunarodnim izvorima i dostupnim nacionalnim podacima.
+
+Ukupne procijenjene emisije iznose približno \num{\TotalEmissions}~t CO\textsubscript{2}e. 
+Emisije iz izravnih izvora (scope 1) iznose oko \num{\ScopeOneEmissions}~t CO\textsubscript{2}e, emisije iz kupljene energije (scope 2) oko \num{\ScopeTwoEmissions}~t CO\textsubscript{2}e, dok preostali dio od oko \num{\ScopeThreeEmissions}~t CO\textsubscript{2}e proizlazi iz ostalih aktivnosti u lancu vrijednosti (scope 3). 
+
+Promatrana razina emisija odražava specifičnosti djelatnosti \SectorName{} i poslovnog modela poduzeća. 
+Rezultati otvaraju određene \textit{avenues} za daljnje smanjenje emisija, posebno kroz upravljanje potrošnjom energije i odabirom dobavitelja te kroz ciljani utjecaj na putovanja zaposlenika i službena putovanja. 
+Dodatno, promišljen pristup može postupno imati \textit{attenuating} učinak na profil emisija u srednjem roku.
+
+\section{Metodološki okvir}
+
+\subsection{Granice obuhvata}
+
+Izvještaj se odnosi na poduzeće \CompanyName{} i obuhvaća:
+
+\begin{itemize}[leftmargin=*]
+  \item organizacijske granice definirane prema kontoli poduzeća nad lokacijama i vozilima
+  \item operativne granice koje uključuju scope 1, 2 i odabrane kategorije scopea 3
+\end{itemize}
+
+Metodološki okvir je usklađen s uobičajenim praksama izvještavanja o emisijama stakleničkih plinova. 
+Za svaku kategoriju emisija koriste se faktori emisije koji su u funkciji količine energenta, utrošene energije, prijeđene udaljenosti ili mase materijala.
+
+\subsection{Izvori podataka}
+
+Podaci za izračun emisija dolaze iz sustava poduzeća i uključuju prije svega:
+
+\begin{itemize}[leftmargin=*]
+  \item podatke o potrošnji energije na lokacijama poduzeća
+  \item podatke o potrošnji goriva u voznom parku
+  \item podatke o službenim putovanjima
+  \item procjene ili evidencije o količinama otpada
+\end{itemize}
+
+Kvaliteta rezultata ovisi o vjerodostojnosti i potpunosti ulaznih podataka. 
+U slučajevima gdje su podaci manjkavi, korištene su konzervativne pretpostavke.
+
+\subsection{Faktori emisije}
+
+Faktori emisije primijenjeni u izračunu dokumentirani su u dodatku. 
+Za svaku kombinaciju scopea, kategorije i jedinice odabran je reprezentativni faktor emisije. 
+Metodološki pristup nastoji osigurati stabilnost rezultata, uz svjesnost da se buduće revizije izvora mogu odraziti na razinu procijenjenih emisija.
+
+\section{Profil poduzeća i opseg obuhvata}
+
+\subsection{Osnovne informacije o poduzeću}
+
+Poduzeće \CompanyName{} posluje u sektoru \SectorName{} na tržištu \CountryName{}. 
+Struktura poslovnog modela, veličina i organizacija poslovanja imaju izravan učinak na strukturu emisija.
+
+Ovaj izvještaj obuhvaća sve lokacije i aktivnosti koje se nalaze unutar definiranih organizacijskih granica. 
+Rezultati su prikazani na razini ukupnog poduzeća.
+
+\subsection{Scope 1, 2 i 3 u ovom izvještaju}
+
+U tablici \ref{tab:scopes_overview} prikazan je pregled obuhvaćenih scopeova.
+
+\begin{table}[h]
+\centering
+\caption{Pregled obuhvata scopeova u izvještaju}
+\label{tab:scopes_overview}
+\begin{tabular}{p{2cm}p{11cm}}
+\toprule
+Scope & Opis \\
+\midrule
+Scope 1 & Izravne emisije iz izvora pod kontrolom poduzeća uključuju stacionarna izgaranja i goriva za vozila. \\
+Scope 2 & Neizravne emisije iz potrošnje kupljene električne i eventualno toplinske energije. \\
+Scope 3 & Odabrane kategorije neizravnih emisija iz lanca vrijednosti kao što su službena putovanja, dolazak zaposlenika i otpad. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Rezultati emisija}
+
+\subsection{Ukupne emisije}
+
+Na slici \ref{fig:total_emissions} prikazan je pregled ukupnih emisija poduzeća u izvještajnoj godini. 
+Grafikon omogućuje usporedni prikaz ukupne razine emisija i strukture po scopeovima.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.8\textwidth]{<< fig_total_filename >>}
+  \caption{Ukupne emisije poduzeća \CompanyName{} u godini \ReportYear{}}
+  \label{fig:total_emissions}
+\end{figure}
+
+\subsection{Emisije po scopeu}
+
+U tablici \ref{tab:emissions_scope} prikazan je sažetak emisija po scopeu.
+
+\begin{table}[h]
+\centering
+\caption{Emisije po scopeu}
+\label{tab:emissions_scope}
+\begin{tabular}{l S}
+\toprule
+Scope & {Emisije (t CO\textsubscript{2}e)} \\
+\midrule
+Scope 1 & \ScopeOneEmissions \\
+Scope 2 & \ScopeTwoEmissions \\
+Scope 3 & \ScopeThreeEmissions \\
+\midrule
+Ukupno & \TotalEmissions \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Emisije po kategorijama aktivnosti}
+
+Ovaj pododjeljak može sadržavati dvije razine prikaza:
+
+\begin{enumerate}[leftmargin=*]
+  \item detaljnu tablicu emisija po kategorijama energenata i vrsti aktivnosti
+  \item grafički prikaz strukture emisija po kategorijama
+\end{enumerate}
+
+Primjer mjesta za grafikon:
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.8\textwidth]{<< fig_category_filename >>}
+  \caption{Emisije prema kategorijama aktivnosti}
+  \label{fig:emissions_by_category}
+\end{figure}
+
+\subsection{Intenzitet emisija}
+
+Ako su dostupni podaci o prihodu, broju zaposlenih ili količini proizvodnje, mogu se izračunati intenziteti emisija. 
+Na primjer, emisije po jedinici prihoda ili po zaposlenom. 
+Takvi indikatori pomažu razumjeti u kojoj mjeri se promjene u emisijama mogu povezati s promjenama u razini aktivnosti, a u kojoj mjeri odražavaju strukturne promjene.
+
+\section{Analitički komentar rezultata}
+
+Rezultati pokazuju da su emisije poduzeća \CompanyName{} koncentrirane u nekoliko ključnih kategorija. 
+Emisije iz scopea 1 u najvećoj su mjeri povezane s potrošnjom goriva za grijanje i vozila. 
+Emisije iz scopea 2 ovise o razini potrošnje električne energije i strukturi proizvodnje električne energije u zemlji. 
+Scope 3 obuhvaća emisije koje nastaju u lancu vrijednosti i osjetljive su na izbor dobavitelja, način organizacije putovanja te upravljanje otpadom.
+
+Kretanja emisija promatrana kroz vrijeme mogu odražavati kombinaciju promjena u opsegu poslovanja i promjena u strukturi potrošnje. 
+Uloga upravljačkih odluka je ključna, jer odabir tehnoloških rješenja, organizacija rada i politike putovanja može postupno preoblikovati profil emisija i donekle transcend tradicionalni obrazac potrošnje resursa.
+
+Analitički uvidi mogu se dopuniti usporedbom s referentnim vrijednostima za sektor, kada su dostupne. 
+U tom slučaju se može identificirati koliko je poduzeće blizu ili daleko od tipične razine emisija za slične subjekte.
+
+\section{Zaključak}
+
+Prikazani rezultati pružaju osnovu za strateško promišljanje o mogućim mjerama smanjenja emisija. 
+Potencijalne mjere obuhvaćaju upravljanje potrošnjom energije na lokacijama, obnovu voznog parka, promjene u organizaciji putovanja te pojačano upravljanje otpadom i lancem nabave.
+
+Daljnji razvoj izvještaja može uključivati proširenje obuhvata scopea 3, detaljniju razradu pojedinih kategorija te integraciju scenarija koji prikazuju kako bi se emisije mogle razvijati pod različitim pretpostavkama.
+
+\appendix
+
+\section{Detaljne tablice rezultata}
+
+U nastavku se mogu prikazati detaljne tablice emisija po kategorijama, lokacijama ili vozilima, ovisno o dostupnosti podataka. 
+Ove tablice omogućuju dodatnu provjeru i analitičko razlaganje rezultata.
+
+\begin{longtable}{p{4cm} S S S}
+\caption{Primjer detaljne tablice emisija po kategorijama}\label{tab:detailed_example}\\
+\toprule
+Kategorija & {Scope} & {Količina} & {Emisije (t CO\textsubscript{2}e)} \\
+\midrule
+\endfirsthead
+\toprule
+Kategorija & {Scope} & {Količina} & {Emisije (t CO\textsubscript{2}e)} \\
+\midrule
+\endhead
+Električna energija & 2 & 12000 & 2.40 \\
+Prirodni plin & 1 & 5000 & 9.50 \\
+Službena putovanja autom & 3 & 8000 & 1.20 \\
+\bottomrule
+\end{longtable}
+
+\section{Faktori emisije}
+
+Tablica \ref{tab:ef_overview} prikazuje primjer faktora emisije korištenih za izračune. 
+U stvarnoj primjeni ovu će tablicu popunjavati aplikacija na temelju baze faktora emisije.
+
+\begin{table}[h]
+\centering
+\caption{Primjer faktora emisije}
+\label{tab:ef_overview}
+\begin{tabular}{l l l S l}
+\toprule
+Scope & Kategorija & Jedinica & {Faktor (t CO\textsubscript{2}e po jedinici)} & Izvor \\
+\midrule
+1 & Prirodni plin & m\textsuperscript{3} & 0.0019  & Primjer izvora \\
+2 & Električna energija & kWh & 0.000233 & Primjer izvora \\
+3 & Službena putovanja autom & km & 0.00018 & Primjer izvora \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}
